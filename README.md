@@ -34,5 +34,3 @@ This release starts from derived summary tables. It does not process sequencing 
 
 - Augsornworawat et al. (2023), [GSE199636](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199636), [original study](https://doi.org/10.1038/s41556-023-01150-8). Paired RNA and ATAC measurements.
 - Zhu et al. (2023), [GSE202497](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202497), [original study](https://doi.org/10.1016/j.devcel.2023.03.011). Whole-cell RNA time course.
-
-ChatGPT and Codex assisted with code, figure preparation, numerical checks and documentation. See CITATION.cff for software citation information.
