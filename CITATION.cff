@@ -7,7 +7,9 @@ type: software
 title: "Beta-RegAtlas: Single-cell multi-omics reveals gene-set and normalization-dependent variation in β-cell developmental signatures and RNA–chromatin accessibility concordance in human stem cell-derived islets"
 
 version: "1.0.0"
+doi: "10.5281/zenodo.25857172"
 
+date-released: "2027-01-01"
 authors:
   - family-names: "Ahadiabhari"
     given-names: "Alireza"
