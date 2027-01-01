@@ -1,91 +1,56 @@
 # Beta-RegAtlas
 
-**How much does a single transcript influence a β-cell development score?**
+**How individual genes shape β-cell developmental scores in human stem cell-derived islets**
 
-In two human stem cell-derived islet samples, removing *INS* from a 35-gene panel reduced the mean expression difference between β-like and enterochromaffin-like cells by **63.2% and 65.1%**. The remaining genes tell a more complicated story. The mean was positive in both samples, yet the median was negative.
+[Study design](docs/methods.md) · [Figure gallery](docs/figures.md) · [Data dictionary](docs/data.md) · [Reproduce the results](#reproduce-the-results) · [Cite the project](CITATION.cff)
 
-![Figure 8. The mean and median have opposite signs in all four comparisons. Stacked bars show changes in RNA and ATAC agreement.](gallery/Figure_8.png)
+A higher average expression score can hide lower expression of most genes in a panel. In the first islet sample, just **13 of 34 genes** had higher expression in β-like nuclei than in enterochromaffin-like (EC-like) nuclei after *INS* exclusion. Their combined differences outweighed those of the other 21 genes.
 
-**Figure 8 · Expression and chromatin accessibility.** In sample S2, RNA abundance and local peak detection differed in the same direction at 19 of 35 loci before depth adjustment and 26 afterwards (pooled reference, ±2 kb). Thirteen loci gained agreement and six lost it.
+[![Across two islet samples and two time points, removing INS reduces the mean RNA difference. Every remaining mean is positive and every median is negative.](docs/overview.png)](docs/overview.png)
 
-## Explore the evidence
+**Reading the chart.** Each line joins the 35-gene mean to the mean after removing *INS* from the score. Diamonds show the median of the remaining 34 gene differences. The top rows represent two single-nucleus samples. The lower rows represent two observations from one whole-cell differentiation time course. [Source values](data/Means.csv) · [Chart code](docs/overview.py)
 
-The six figures retain their numbering from the larger project. The [Python script](plots.py) starts with eight [derived tables](data/). It reproduces these figures and checks the numerical summaries.
+## Three findings
 
-<details>
-<summary>Figure 3 · Which genes influence the mean?</summary>
+| Question | Result | Evidence |
+|---|---|---|
+| How much does *INS* influence the score? | Excluding *INS* reduced the mean difference by **63.2% in S1** and **65.1% in S2**. The median across the remaining genes was negative in both samples. | [Panel means](data/Means.csv) · [Gene differences](data/Contributions.csv) |
+| Does the same gene sustain the difference across studies? | Removing *IAPP* after *INS* reversed the mean on days 32 and 39. Both islet sample means remained positive. | [Time course](gallery/Figure_4.png) · [Normalization](gallery/Figure_6.png) |
+| Do expression and local accessibility agree? | In S2, RNA and ATAC differences had matching signs at **19 of 35 loci** before depth adjustment and **26 of 35** afterwards. Thirteen gained agreement and six lost it. | [Matched loci](data/Matched_35.csv) · [Agreement](gallery/Figure_8.png) |
 
-After *INS* exclusion, removing either *FOXO1* and *IAPP* or *FOXO1* and *PAX6* reversed the mean in both samples.
+## A closer look at individual genes
 
-[![Gene differences in S1 and S2 alongside all 561 paired omissions](gallery/Figure_3.png)](gallery/Figure_3.png)
+[![Gene differences in S1 and S2 and the means after each of 561 possible two-gene omissions. Two highlighted pairs reverse both sample means.](gallery/Figure_3.png)](gallery/Figure_3.png)
 
-</details>
+After excluding *INS*, two of the 561 possible additional gene pairs reversed the sign of the mean in both nuclear samples. Only the *FOXO1* and *IAPP* pair did so in all four comparisons under baseline normalization. **That result depends on the denominator.** Removing *INS* counts from the normalization total restored positive means in S1 and S2.
 
-<details>
-<summary>Figure 4 · Does the same pattern occur in whole cells?</summary>
+[Explore all six figures and their input tables →](docs/figures.md)
 
-Removing *IAPP* after *INS* reversed the pooled mean on days 32 and 39. Both days come from one differentiation time course.
+## Reproduce the results
 
-[![Mean expression differences by day and reference cluster](gallery/Figure_4.png)](gallery/Figure_4.png)
-
-</details>
-
-<details>
-<summary>Figure 5 · How much do extreme values matter?</summary>
-
-Removing the three largest and three smallest differences left both islet sample means close to zero.
-
-[![Four comparisons after gene omission and symmetric trimming](gallery/Figure_5.png)](gallery/Figure_5.png)
-
-</details>
-
-<details>
-<summary>Figure 6 · Does normalization affect the conclusion?</summary>
-
-After omitting *INS*, *IAPP* and *FOXO1* from the score, removing *INS* counts from the normalization total changed both islet sample means from negative to positive.
-
-[![Three normalization strategies for each gene panel](gallery/Figure_6.png)](gallery/Figure_6.png)
-
-</details>
-
-<details>
-<summary>Figure 7 · Which loci depend on the reference population?</summary>
-
-At *NKX6-1*, RNA and accessibility differences were negative against C0 and positive against C4. Click the heatmap to inspect individual values.
-
-[![Heatmap of 35 genes across three reference choices and two ATAC windows](gallery/Figure_7.png)](gallery/Figure_7.png)
-
-</details>
-
-## Reproduce the six figures
-
-Run the following commands in the folder containing this README on macOS or Linux. Use Python 3.12 with a fresh virtual environment.
+Start in the repository root with Python 3.12 on macOS or Linux.
 
 ```sh
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
 python plots.py
+python docs/overview.py
 ```
 
-The script reads eight aggregate CSV tables from `data/` and writes PNG, SVG, PDF and preview files to `Figures/`. A new run overwrites previous plots there. Assertions check means, medians, 561 gene-pair omissions, trimmed means and pooled RNA–ATAC agreement. Figure numbers follow the research project.
+The [nine tests](tests/test_results.py) check the reported values against the eight [summary tables](data/), including every gene-pair omission. The [plotting script](plots.py) writes PNG, PDF, SVG and preview files to `Figures/`. The overview command regenerates `docs/overview.png`. Rerunning the scripts replaces those outputs. The archived gallery stays unchanged.
 
-| Figure | Question | Source tables (.csv) |
-|---|---|---|
-| 3 | Which gene pairs change the mean after INS exclusion? | Contributions, Omit_2 |
-| 4 | How does IAPP affect the day 32 and day 39 comparisons? | Summary, After_INS_one_more, Contributions |
-| 5 | How sensitive is the mean to trimming and omission? | Contributions, Means, Trimming |
-| 6 | What changes when INS is removed from the normalization total? | Figure_5_source (original source filename) |
-| 7 | Which loci show differences in RNA and nearby accessibility? | Matched_35 |
-| 8 | How does depth adjustment affect sign agreement? | Contributions, Matched_35 |
+## Scope and attribution
 
-S1 and S2 denote islet samples. D32 and D39 are days of one differentiation time course. Positive RNA differences indicate higher mean log-normalized expression in β-like cells. ATAC differences are in percentage points. Agreement refers to the signs of group differences.
+This repository reproduces figures and numerical checks from **derived tables**. Read alignment, cell calling, clustering and depth adjustment took place upstream. The comparisons describe the sampled populations. They cannot establish β-cell function, lineage history or the causal effect of changing a gene.
 
-## Scope and data attribution
+**Project contact** · [Alireza Ahadiabhari](https://github.com/ahadiabh-alt)  
+**Software citation** · [CITATION.cff](CITATION.cff)
 
-This analysis is descriptive. It cannot establish functional maturation or the effect of a genetic perturbation. The script does not process sequencing reads, repeat clustering or reproduce the full upstream study. The two days are not independent biological replicates. The original investigators generated the sequencing datasets. Please cite them separately.
+Please credit the investigators who generated the measurements separately from this analysis.
 
-- Augsornworawat et al. (2023), [GSE199636](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199636), [original study](https://doi.org/10.1038/s41556-023-01150-8). Paired RNA and ATAC measurements.
-- Zhu et al. (2023), [GSE202497](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202497), [original study](https://doi.org/10.1016/j.devcel.2023.03.011). Whole-cell RNA time course.
+- Augsornworawat et al. (2023). Paired nuclear RNA and chromatin accessibility. [Nature Cell Biology](https://doi.org/10.1038/s41556-023-01150-8) · [GSE199636](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199636)
+- Zhu et al. (2023). Whole-cell RNA time course. [Developmental Cell](https://doi.org/10.1016/j.devcel.2023.03.011) · [GSE202497](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202497)
 
-ChatGPT and Codex assisted with code, figure preparation, numerical checks and documentation. See [CITATION.cff](CITATION.cff) for software citation information.
+ChatGPT and Codex assisted with programming, numerical checks, figure preparation and documentation.
