@@ -4,7 +4,7 @@ message: "If you use Beta-RegAtlas in your research, please cite this software a
 
 type: software
 
-title: "Beta-RegAtlas: Gene-set sensitivity and RNA–chromatin accessibility concordance in human stem cell-derived islets"
+title: "Beta-RegAtlas: Single-cell multi-omics reveals gene-set and normalization-dependent variation in β-cell developmental signatures and RNA–chromatin accessibility concordance in human stem cell-derived islets"
 
 version: "1.0.0"
 
