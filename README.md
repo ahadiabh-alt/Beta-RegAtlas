@@ -54,7 +54,17 @@ This repository reproduces figures and numerical checks from **derived tables**.
 
 **Project contact** · [Alireza Ahadiabhari](https://github.com/ahadiabh-alt)  
 **Software citation** · [CITATION.cff](CITATION.cff)
+### How to cite Beta-RegAtlas
 
+Ahadiabhari, A. (2027). *Beta-RegAtlas: Single-cell multi-omics reveals gene-set and normalization-dependent variation in β-cell developmental signatures and RNA–chromatin accessibility concordance in human stem cell-derived islets* (Version 1.0.0) [Computer software]. Zenodo.
+
+**Version-specific DOI:** [10.5281/zenodo.25857172](https://doi.org/10.5281/zenodo.25857172)
+
+**All-versions DOI:** [10.5281/zenodo.25857171](https://doi.org/10.5281/zenodo.25857171)
+
+**Software release:** [Beta-RegAtlas v1.0.0](https://github.com/ahadiabh-alt/Beta-RegAtlas/releases/tag/v1.0.0)
+
+### Original data sources
 Please credit the investigators who generated the measurements separately from this analysis.
 
 - Augsornworawat et al. (2023). Paired nuclear RNA and chromatin accessibility. [Nature Cell Biology](https://doi.org/10.1038/s41556-023-01150-8) · [GSE199636](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199636)
