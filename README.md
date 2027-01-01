@@ -1,4 +1,8 @@
 # Beta-RegAtlas
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25857172.svg)](https://doi.org/10.5281/zenodo.25857172)
+[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Reproducibility](https://github.com/ahadiabh-alt/Beta-RegAtlas/actions/workflows/reproduce.yml/badge.svg)](https://github.com/ahadiabh-alt/Beta-RegAtlas/actions)
 
 **Sensitivity of a 35-gene β-cell development score in human stem cell-derived islets**
 
