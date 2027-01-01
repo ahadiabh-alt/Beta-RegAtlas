@@ -1,8 +1,61 @@
 # Beta-RegAtlas
 
-**How much does a single transcript influence a β-cell development score?** This Python analysis examines the contribution of individual genes, normalization choices and reference cell populations to differences between β-like and enterochromaffin-like cells in human stem cell-derived islets.
+**How much does a single transcript influence a β-cell development score?**
 
-In two islet samples, omitting *INS* reduced the mean difference across the developmental panel by 63.2% and 65.1%. Among the remaining 34 genes, the mean difference was positive and the median negative in both samples. These descriptive comparisons do not establish functional maturation or the effect of a genetic perturbation.
+In two human stem cell-derived islet samples, removing *INS* from a 35-gene panel reduced the mean expression difference between β-like and enterochromaffin-like cells by **63.2% and 65.1%**. The remaining genes tell a more complicated story. The mean was positive in both samples, yet the median was negative.
+
+![Figure 8. The mean and median have opposite signs in all four comparisons. Stacked bars show changes in RNA and ATAC agreement.](gallery/Figure_8.png)
+
+**Figure 8 · Expression and chromatin accessibility.** In sample S2, RNA abundance and local peak detection differed in the same direction at 19 of 35 loci before depth adjustment and 26 afterwards (pooled reference, ±2 kb). Thirteen loci gained agreement and six lost it.
+
+## Explore the evidence
+
+The six figures retain their numbering from the larger project. The [Python script](plots.py) starts with eight [derived tables](data/). It reproduces these figures and checks the numerical summaries.
+
+<details>
+<summary>Figure 3 · Which genes influence the mean?</summary>
+
+After *INS* exclusion, removing either *FOXO1* and *IAPP* or *FOXO1* and *PAX6* reversed the mean in both samples.
+
+[![Gene differences in S1 and S2 alongside all 561 paired omissions](gallery/Figure_3.png)](gallery/Figure_3.png)
+
+</details>
+
+<details>
+<summary>Figure 4 · Does the same pattern occur in whole cells?</summary>
+
+Removing *IAPP* after *INS* reversed the pooled mean on days 32 and 39. Both days come from one differentiation time course.
+
+[![Mean expression differences by day and reference cluster](gallery/Figure_4.png)](gallery/Figure_4.png)
+
+</details>
+
+<details>
+<summary>Figure 5 · How much do extreme values matter?</summary>
+
+Removing the three largest and three smallest differences left both islet sample means close to zero.
+
+[![Four comparisons after gene omission and symmetric trimming](gallery/Figure_5.png)](gallery/Figure_5.png)
+
+</details>
+
+<details>
+<summary>Figure 6 · Does normalization affect the conclusion?</summary>
+
+After omitting *INS*, *IAPP* and *FOXO1* from the score, removing *INS* counts from the normalization total changed both islet sample means from negative to positive.
+
+[![Three normalization strategies for each gene panel](gallery/Figure_6.png)](gallery/Figure_6.png)
+
+</details>
+
+<details>
+<summary>Figure 7 · Which loci depend on the reference population?</summary>
+
+At *NKX6-1*, RNA and accessibility differences were negative against C0 and positive against C4. Click the heatmap to inspect individual values.
+
+[![Heatmap of 35 genes across three reference choices and two ATAC windows](gallery/Figure_7.png)](gallery/Figure_7.png)
+
+</details>
 
 ## Reproduce the six figures
 
@@ -30,7 +83,9 @@ S1 and S2 denote islet samples. D32 and D39 are days of one differentiation time
 
 ## Scope and data attribution
 
-This release starts from derived summary tables. It does not process sequencing reads, repeat clustering or reproduce the full upstream study. The two days are not independent biological replicates. The original investigators generated the sequencing datasets. Please cite them separately.
+This analysis is descriptive. It cannot establish functional maturation or the effect of a genetic perturbation. The script does not process sequencing reads, repeat clustering or reproduce the full upstream study. The two days are not independent biological replicates. The original investigators generated the sequencing datasets. Please cite them separately.
 
 - Augsornworawat et al. (2023), [GSE199636](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199636), [original study](https://doi.org/10.1038/s41556-023-01150-8). Paired RNA and ATAC measurements.
 - Zhu et al. (2023), [GSE202497](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202497), [original study](https://doi.org/10.1016/j.devcel.2023.03.011). Whole-cell RNA time course.
+
+ChatGPT and Codex assisted with code, figure preparation, numerical checks and documentation. See [CITATION.cff](CITATION.cff) for software citation information.
