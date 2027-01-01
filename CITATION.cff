@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this software release and credit the original studies when using their data."
 type: software
 title: "Beta-RegAtlas: Sensitivity of beta-cell developmental scores in stem cell-derived islets"
-version: "1.0.0"
+repository-code: "https://github.com/ahadiabh-alt/Beta-RegAtlas"
 authors:
   - family-names: "Ahadiabhari"
     given-names: "Alireza"

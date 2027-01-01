@@ -95,8 +95,8 @@ class EvidenceTests(unittest.TestCase):
 
     def test_directional_agreement(self):
         z = self.loci.query("comparator == 'pool' and window_bp == 2000")
-        raw = np.sign(z.RNA_raw) == np.sign(z.ATAC_raw_pp)
-        adjusted = np.sign(z.RNA_joint) == np.sign(z.ATAC_joint_pp)
+        raw = z.RNA_raw * z.ATAC_raw_pp > 0
+        adjusted = z.RNA_joint * z.ATAC_joint_pp > 0
         self.assertEqual((raw.sum(), adjusted.sum()), (19, 26))
         self.assertEqual(((~raw & adjusted).sum(), (raw & ~adjusted).sum()), (13, 6))
 
