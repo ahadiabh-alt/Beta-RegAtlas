@@ -52,5 +52,3 @@ Please credit the investigators who generated the measurements separately from t
 
 - Augsornworawat et al. (2023). Paired nuclear RNA and chromatin accessibility. [Nature Cell Biology](https://doi.org/10.1038/s41556-023-01150-8) · [GSE199636](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199636)
 - Zhu et al. (2023). Whole-cell RNA time course. [Developmental Cell](https://doi.org/10.1016/j.devcel.2023.03.011) · [GSE202497](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202497)
-
-ChatGPT and Codex assisted with programming, numerical checks, figure preparation and documentation.
