@@ -1,14 +1,49 @@
 cff-version: 1.2.0
-message: "Please cite this software release and credit the original studies when using their data."
+
+message: "If you use Beta-RegAtlas in your research, please cite this software and acknowledge the original studies that generated the underlying datasets."
+
 type: software
-title: "Beta-RegAtlas: Sensitivity of beta-cell developmental scores in stem cell-derived islets"
-repository-code: "https://github.com/ahadiabh-alt/Beta-RegAtlas"
+
+title: "Beta-RegAtlas: Gene-set sensitivity and RNA–chromatin accessibility concordance in human stem cell-derived islets"
+
+version: "1.0.0"
+
 authors:
   - family-names: "Ahadiabhari"
     given-names: "Alireza"
-abstract: "Python scripts and derived summary tables for reproducing six figures on gene-set sensitivity and RNA–ATAC agreement in human stem cell-derived islets."
+    affiliation: "Independent Researcher, Edmonton, Alberta, Canada"
+
+repository-code: "https://github.com/ahadiabh-alt/Beta-RegAtlas"
+
+url: "https://github.com/ahadiabh-alt/Beta-RegAtlas"
+
+license: MIT
+
+abstract: >-
+  Beta-RegAtlas is a reproducible Python framework for
+  evaluating the sensitivity of pancreatic beta-cell
+  developmental gene expression scores in human stem
+  cell-derived islets. The analysis examines individual
+  gene contributions, gene-pair omissions, normalization
+  strategies and reference population selection.
+  It also evaluates directional agreement between
+  transcriptional differences and local chromatin
+  accessibility. The repository provides eight derived
+  data tables, six scientific figures, documented
+  computational methods and automated numerical
+  validation tests. The analyses use publicly available
+  datasets from GSE199636 and GSE202497.
+
 keywords:
+  - pancreatic beta cells
+  - stem cell-derived islets
   - single-cell RNA sequencing
+  - single-nucleus RNA sequencing
   - chromatin accessibility
-  - pancreatic islets
-  - reproducibility
+  - ATAC-seq
+  - multi-omics
+  - gene-set sensitivity
+  - computational biology
+  - bioinformatics
+  - reproducible research
+  - Python
